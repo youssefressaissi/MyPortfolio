@@ -365,7 +365,9 @@ export function ProjectModal({
                     className={`grid gap-2.5 pt-1 ${
                       screenshots.length === 6
                         ? 'grid-cols-3 sm:grid-cols-6'
-                        : 'grid-cols-2 sm:grid-cols-4'
+                        : screenshots.length === 5
+                          ? 'grid-cols-2 sm:grid-cols-5'
+                          : 'grid-cols-2 sm:grid-cols-4'
                     }`}
                   >
                     {screenshots.map((shot, idx) => {

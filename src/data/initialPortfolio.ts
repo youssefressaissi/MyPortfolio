@@ -415,6 +415,84 @@ infra: 4× GPU via Accelerate + Apptainer (CUDA 12.1)`,
     ],
   },
   {
+    id: 'marketmind-ai',
+    title: 'MarketMind — Multimodal AI Marketing Assistant',
+    tagline: 'Multimodal AI chatbot helping small businesses brainstorm marketing campaigns and generate visuals, voiceovers, and short animated videos',
+    category: 'NLP & AI',
+    year: 'Project',
+    primaryLanguage: 'Multimodal AI',
+    complexity: 'Text · Visual · Audio · Video',
+    featured: true,
+    coverImage: '/assets/aistudio/Screenshot_2026-12-31_172804_114f20b2.png',
+    screenshots: [
+      {
+        src: '/assets/aistudio/Screenshot_2026-12-31_172804_114f20b2.png',
+        label: 'Landing Page',
+        caption: 'Public landing screen introducing MarketMind as an AI-powered social media and marketing assistant with account creation and login flows.',
+      },
+      {
+        src: '/assets/aistudio/Screenshot_2026-12-31_172900_d7f78bc3.png',
+        label: 'Business Chat',
+        caption: 'Authenticated chat workspace where small business owners describe their business, ask marketing questions, and launch visual, audio, or video panels.',
+      },
+      {
+        src: '/assets/aistudio/Screenshot_2026-12-31_172936_643d4c91.png',
+        label: 'Visual Generation',
+        caption: 'Integrated side panel for prompt-based image creation and optional input image upload powering image-to-image edits or downstream video generation.',
+      },
+      {
+        src: '/assets/aistudio/Screenshot_2026-12-31_172948_fae15814.png',
+        label: 'Audio Generation (TTS)',
+        caption: 'Voiceover studio with language selection, XTTS speaker voice loading, script input from chat or custom text, and an inline generated audio player.',
+      },
+      {
+        src: '/assets/aistudio/Screenshot_2026-12-31_172958_4ec05836.png',
+        label: 'Video Generation',
+        caption: 'Image-to-video (Img2Vid) panel that animates an uploaded or generated marketing visual into a GIF using an optional motion description.',
+      },
+    ],
+    summary:
+      'A multimodal AI marketing chatbot built to help small businesses plan social media campaigns and produce promotional assets from one workspace. Pairs conversational brainstorming with dedicated side panels for visual generation, text-to-speech voiceovers, and image-to-video animation.',
+    problem:
+      'Small business owners often juggle separate tools for copywriting, graphic design, voiceovers, and short promo clips, making consistent marketing slow and fragmented.',
+    architecture:
+      'Organized around an authenticated chat hub with collapsible multimodal tool drawers: Business Chat handles marketing Q&A and content ideas, while Visual Generation feeds generated or uploaded assets directly into Img2Img and Img2Vid workflows, alongside an XTTS-powered Audio Generation panel for voiceovers.',
+    tradeoffs: [
+      'Kept each generation modality inside a toggleable right-hand drawer beside the active chat so users can iterate on copy and assets without losing conversation context.',
+      'Chained visual outputs directly into the Img2Vid panel (requiring a generated or uploaded source image) to prevent ungrounded video runs and simplify asset reuse.',
+    ],
+    stack: [
+      'Multimodal AI',
+      'AI Chat',
+      'Image Generation (Img2Img)',
+      'Text-to-Speech (XTTS)',
+      'Image-to-Video (GIF)',
+      'User Accounts',
+    ],
+    metrics: [
+      { label: 'Modalities', value: '4 Tools', context: 'Chat · Visual · Audio · Video' },
+      { label: 'Voiceover', value: 'XTTS', context: 'Multilingual TTS voice panel' },
+      { label: 'Focus', value: 'SMB Marketing', context: 'Social content & campaign ideation' },
+    ],
+    codeTitle: 'Workspace & multimodal workflow',
+    codeLanguage: 'Text',
+    codeSnippet: `MarketMind — Multimodal Workspace
+├── Auth & Onboarding    Landing Page · Create Account · Login / Logout
+├── Business Chat        Marketing ideas, Q&A & content suggestions
+└── Toggleable Side Panels
+    ├── Visual Panel     Text prompt -> image & Img2Img upload
+    ├── Audio (TTS)      Language · XTTS speaker voice · script -> audio
+    └── Video (Img2Vid)  Source image + motion prompt -> animated GIF`,
+    repoUrl: '',
+    demoUrl: '',
+    architectureNodes: [
+      { label: 'Business Chat', detail: 'Conversational ideation for small-business marketing' },
+      { label: 'Visual Generation', detail: 'Text-to-image prompts & Img2Img reference uploads' },
+      { label: 'Audio / TTS', detail: 'Language & XTTS speaker voiceover generation' },
+      { label: 'Video (Img2Vid)', detail: 'Animated GIF output driven by optional motion prompts' },
+    ],
+  },
+  {
     id: 'lanterns-beat-the-karen',
     title: 'Beat the Karen — VR Level Design',
     tagline: 'First summer internship designing, blocking out, and optimizing 3 playable VR levels in Unreal Engine 4 at Lanterns Studios',

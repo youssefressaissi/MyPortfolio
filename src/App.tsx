@@ -32,7 +32,7 @@ import {
 } from './data/initialPortfolio';
 import { ProfileInfo, Project } from './types/portfolio';
 
-const STORAGE_PROJECTS = 'yr_portfolio_projects_v11';
+const STORAGE_PROJECTS = 'yr_portfolio_projects_v12';
 const STORAGE_PROFILE = 'yr_portfolio_profile_v10';
 const STORAGE_THEME = 'yr_portfolio_theme';
 
@@ -832,24 +832,40 @@ export default function App() {
               </p>
             </SpotlightCard>
 
-            {/* Additional & internship projects (e.g. Telnet Holding HRM, Lanterns Studios VR) */}
-            {extraProjects.map((project) => {
+            {/* Additional & internship projects (Telnet Holding HRM, MarketMind AI, Lanterns Studios VR) */}
+            {extraProjects.map((project, extraIdx) => {
               const shots = project.screenshots ?? [];
               const spanFull = shots.length > 0;
               const isTelnet = project.id === 'telnet-hrm-platform';
+              const isMarketMind = project.id === 'marketmind-ai';
               const isLanterns = project.id === 'lanterns-beat-the-karen';
               const kickerLabel = isTelnet
                 ? 'Telnet Holding · Immersion Internship'
-                : isLanterns
-                  ? 'Lanterns Studios · First Internship'
-                  : project.category;
+                : isMarketMind
+                  ? 'Multimodal AI · Web App'
+                  : isLanterns
+                    ? 'Lanterns Studios · First Internship'
+                    : project.category;
               const periodLabel = isTelnet
                 ? 'Summer 2024'
-                : isLanterns
-                  ? 'Jun–Aug 2022'
-                  : project.year;
-              const gridCols = shots.length >= 6 ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2';
-              const displayedShots = shots.length >= 6 ? shots.slice(0, 6) : shots.slice(0, 4);
+                : isMarketMind
+                  ? 'Marketing Assistant'
+                  : isLanterns
+                    ? 'Jun–Aug 2022'
+                    : project.year;
+              const isFiveShot = shots.length === 5;
+              const gridCols = isFiveShot
+                ? 'grid-cols-2 sm:grid-cols-6'
+                : shots.length >= 6
+                  ? 'grid-cols-2 sm:grid-cols-3'
+                  : 'grid-cols-2';
+              const displayedShots = isFiveShot
+                ? shots.slice(0, 5)
+                : shots.length >= 6
+                  ? shots.slice(0, 6)
+                  : shots.slice(0, 4);
+              const mediaLeft = extraIdx % 2 === 0;
+              const showMetrics = (isTelnet || isMarketMind) && project.metrics.length > 0;
 
               return (
                 <SpotlightCard
@@ -860,7 +876,7 @@ export default function App() {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                       <div
                         className={`lg:col-span-5 flex flex-col h-full ${
-                          isTelnet ? 'order-1 lg:order-2' : ''
+                          mediaLeft ? 'order-1 lg:order-2' : ''
                         }`}
                       >
                         <div className="flex items-center justify-between gap-3 text-[12.5px] text-zinc-500 dark:text-zinc-400 mb-4">
@@ -873,7 +889,7 @@ export default function App() {
                         <p className="mt-3 text-[14.5px] leading-[1.65] text-zinc-600 dark:text-zinc-400">
                           {project.summary}
                         </p>
-                        {isTelnet && project.metrics.length > 0 && (
+                        {showMetrics && (
                           <div className="mt-5 grid grid-cols-3 gap-3 py-3.5 border-y border-zinc-200/80 dark:border-zinc-800/80">
                             {project.metrics.map((m, idx) => (
                               <div key={m.label}>
@@ -910,33 +926,42 @@ export default function App() {
 
                       <div
                         className={`lg:col-span-7 grid ${gridCols} gap-3 ${
-                          isTelnet ? 'order-2 lg:order-1' : ''
+                          mediaLeft ? 'order-2 lg:order-1' : ''
                         }`}
                       >
-                        {displayedShots.map((shot, idx) => (
-                          <button
-                            key={shot.src}
-                            type="button"
-                            onClick={() =>
-                              setLightboxState({
-                                projectId: project.id,
-                                index: idx,
-                              })
-                            }
-                            aria-label={`View ${project.title} — ${shot.label}`}
-                            className="group relative aspect-[16/10] rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 cursor-zoom-in"
-                          >
-                            <img
-                              src={shot.src}
-                              alt={`${project.title} — ${shot.label}`}
-                              referrerPolicy="no-referrer"
-                              className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
-                            />
-                            <span className="absolute inset-x-0 bottom-0 px-2.5 py-1.5 bg-gradient-to-t from-black/80 via-black/45 to-transparent text-left text-[11.5px] font-medium text-white truncate">
-                              {shot.label}
-                            </span>
-                          </button>
-                        ))}
+                        {displayedShots.map((shot, idx) => {
+                          const spanClass = isFiveShot
+                            ? idx < 2
+                              ? idx === 0
+                                ? 'col-span-2 sm:col-span-3'
+                                : 'sm:col-span-3'
+                              : 'sm:col-span-2'
+                            : '';
+                          return (
+                            <button
+                              key={shot.src}
+                              type="button"
+                              onClick={() =>
+                                setLightboxState({
+                                  projectId: project.id,
+                                  index: idx,
+                                })
+                              }
+                              aria-label={`View ${project.title} — ${shot.label}`}
+                              className={`group relative aspect-[16/10] rounded-lg overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 cursor-zoom-in ${spanClass}`}
+                            >
+                              <img
+                                src={shot.src}
+                                alt={`${project.title} — ${shot.label}`}
+                                referrerPolicy="no-referrer"
+                                className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                              />
+                              <span className="absolute inset-x-0 bottom-0 px-2.5 py-1.5 bg-gradient-to-t from-black/80 via-black/45 to-transparent text-left text-[11.5px] font-medium text-white truncate">
+                                {shot.label}
+                              </span>
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
                   ) : (
